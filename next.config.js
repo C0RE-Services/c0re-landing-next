@@ -4,7 +4,18 @@ const withMDX = require("@next/mdx")();
 const nextConfig = {
   // Configure `pageExtensions` to include MDX files
   pageExtensions: ["js", "jsx", "mdx", "ts", "tsx"],
-  // Optionally, add any other Next.js config below
+  async headers() {
+    return [{
+      source: "/.well-known/apple-app-site-association",
+      headers: [{ key: "Content-Type", value: "application/json" }],
+    }];
+  },
+  async rewrites() {
+    return [
+      { source: "/osca/song", destination: "/osca/song.html" },
+      { source: "/osca/playlist", destination: "/osca/playlist.html" },
+    ];
+  },
 };
 
 module.exports = withMDX(nextConfig);

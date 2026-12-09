@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta property="og:title" content="Play a playlist with visuals in Osca">
+  <title>Open a playlist in Osca</title>
+  <style>
+    body { font: 1rem/1.5 system-ui, sans-serif; margin: 0; }
+    main { max-width: 32rem; margin: 12vh auto; padding: 1.5rem; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1 id="title">Shared Osca playlist</h1>
+    <p id="message">Open this playlist in Osca on iPhone or iPad to play it with visuals.</p>
+    <p id="actions" hidden><a id="osca">Open in Osca</a></p>
+    <noscript>Enable JavaScript to open the playlist from this page.</noscript>
+  </main>
+  <script>
+    const params = new URLSearchParams(location.search);
+    const name = params.get("name")?.trim() ?? "";
+    const songs = params.get("songs")?.split(".") ?? [];
+    if (params.size === 2 && name && new TextEncoder().encode(name).length <= 480 && !/\p{Cc}/u.test(name) &&
+        songs.length >= 1 && songs.length <= 500 && songs.every(id => /^[0-9]{1,20}$/.test(id))) {
+      document.getElementById("title").textContent = name;
+      document.getElementById("osca").href = `cassette://visual-playlist?name=${encodeURIComponent(name)}&songs=${songs.join(".")}`;
+      document.getElementById("actions").hidden = false;
+    } else {
+      document.getElementById("message").textContent = "This playlist link is invalid.";
+    }
+  </script>
+</body>
+</html>
