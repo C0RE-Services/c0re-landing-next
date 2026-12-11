@@ -5,7 +5,8 @@
         "appIDs": ["WYP3GQ649U.com.gunnarhuscroft.bibble"],
         "components": [
           {"/": "/osca/song", "?": {"id": "?*"}},
-          {"/": "/osca/playlist", "?": {"name": "?*", "songs": "?*"}}
+          {"/": "/osca/playlist", "?": {"name": "?*", "songs": "?*"}},
+          {"/": "/osca/playlist", "?": {"share": "?*"}}
         ]
       }
     ]
