@@ -4,6 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light dark">
+  <meta name="referrer" content="no-referrer">
+  <meta name="robots" content="noindex, nofollow">
   <meta property="og:title" content="Play a playlist with visuals in Osca">
   <title>Open a playlist in Osca</title>
   <style>
@@ -16,13 +18,19 @@
     <h1 id="title">Shared Osca playlist</h1>
     <p id="message">Open this playlist in Osca on iPhone or iPad to play it with visuals.</p>
     <p id="actions" hidden><a id="osca">Open in Osca</a></p>
+    <p id="update" hidden>If Osca can’t open this link, <a href="https://testflight.apple.com/join/eSxH4PhD" rel="noreferrer">update Osca in TestFlight</a> and try again.</p>
     <noscript>Enable JavaScript to open the playlist from this page.</noscript>
   </main>
   <script>
     const params = new URLSearchParams(location.search);
     const name = params.get("name")?.trim() ?? "";
     const songs = params.get("songs")?.split(".") ?? [];
-    if (params.size === 2 && name && new TextEncoder().encode(name).length <= 480 && !/\p{Cc}/u.test(name) &&
+    const share = params.get("share") ?? "";
+    if (params.size === 1 && /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(share)) {
+      document.getElementById("osca").href = `cassette://visual-playlist?share=${share.toLowerCase()}`;
+      document.getElementById("actions").hidden = false;
+      document.getElementById("update").hidden = false;
+    } else if (params.size === 2 && name && new TextEncoder().encode(name).length <= 480 && !/\p{Cc}/u.test(name) &&
         songs.length >= 1 && songs.length <= 500 && songs.every(id => /^[0-9]{1,20}$/.test(id))) {
       document.getElementById("title").textContent = name;
       document.getElementById("osca").href = `cassette://visual-playlist?name=${encodeURIComponent(name)}&songs=${songs.join(".")}`;
