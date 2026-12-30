@@ -1,9 +1,5 @@
-const withMDX = require("@next/mdx")();
-
 /** @type {import('next').NextConfig} */
 const nextConfig = {
-  // Configure `pageExtensions` to include MDX files
-  pageExtensions: ["js", "jsx", "mdx", "ts", "tsx"],
   async headers() {
     return [{
       source: "/.well-known/apple-app-site-association",
@@ -16,6 +12,12 @@ const nextConfig = {
       { source: "/osca/playlist", destination: "/osca/playlist.html" },
     ];
   },
+  // Pages from the previous site. Send old links to the home page.
+  async redirects() {
+    return ["/about", "/changelog", "/signin", "/signup", "/reset-password"].map(
+      (source) => ({ source, destination: "/", permanent: false }),
+    );
+  },
 };
 
-module.exports = withMDX(nextConfig);
+module.exports = nextConfig;

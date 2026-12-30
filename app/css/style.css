@@ -1,131 +1,193 @@
-@import 'tailwindcss';
+@import "tailwindcss";
+@plugin "@tailwindcss/typography";
 
-/* Additional styles */
-@import './additional-styles/utility-patterns.css' layer(components);
-@import './additional-styles/theme.css';
-
-@plugin "@tailwindcss/forms" {
-  strategy: base;
-}
-@plugin "@tailwindcss/typography" {
-  strategy: base;
-}
-
+/* Colors and type follow the c0re strength iPhone app. */
 @theme {
-  --font-inter: Inter, sans-serif;
+  --color-canvas: #191923;
+  --color-card: #232230;
+  --color-raised: #2d2c3a;
+  --color-chip: #343542;
+  --color-muted: #9999ac;
+  --color-line: rgb(255 255 255 / 0.08);
+  --color-brand: #e81845;
+  --color-brand-hi: #ff4e45;
+  --color-brand-lo: #d00a3d;
+  --color-accent: #ff5d6c;
+  --color-success: #7aedb3;
+  --color-warning: #ffc947;
+  --color-info: #916bf0;
+  --color-record: #fff199;
 
-  --text-xs: 0.75rem;
-  --text-xs--line-height: 1.5;
-  --text-sm: 0.875rem;
-  --text-sm--line-height: 1.5715;
-  --text-base: 1rem;
-  --text-base--line-height: 1.5;
-  --text-base--letter-spacing: -0.017em;
-  --text-lg: 1.125rem;
-  --text-lg--line-height: 1.5;
-  --text-lg--letter-spacing: -0.017em;
-  --text-xl: 1.25rem;
-  --text-xl--line-height: 1.5;
-  --text-xl--letter-spacing: -0.017em;
-  --text-2xl: 1.5rem;
-  --text-2xl--line-height: 1.415;
-  --text-2xl--letter-spacing: -0.017em;
-  --text-3xl: 1.875rem;
-  --text-3xl--line-height: 1.333;
-  --text-3xl--letter-spacing: -0.017em;
-  --text-4xl: 2.25rem;
-  --text-4xl--line-height: 1.277;
-  --text-4xl--letter-spacing: -0.017em;
-  --text-5xl: 2.75rem;
-  --text-5xl--line-height: 1.1;
-  --text-5xl--letter-spacing: -0.017em;
-  --text-6xl: 3.5rem;
-  --text-6xl--line-height: 1;
-  --text-6xl--letter-spacing: -0.017em;
-  --text-7xl: 4.5rem;
-  --text-7xl--line-height: 1;
-  --text-7xl--letter-spacing: -0.017em;
-
-  --tracking-tighter: -0.02em;
-  --tracking-tight: -0.01em;
-  --tracking-normal: 0;
-  --tracking-wide: 0.01em;
-  --tracking-wider: 0.02em;
-  --tracking-widest: 0.4em;
-
-  --animate-endless: endless 20s linear infinite;
-  --animate-shine: shine 5s linear 500ms infinite;
-  --animate-float: float 2s ease-in-out infinite;
-  --animate-infinite-scroll: infinite-scroll 40s linear infinite;
-
-  @keyframes endless {
-    0% {
-      transform: translateY(0);
-    }
-    100% {
-      transform: translateY(-245px);
-    }
-  }
-  @keyframes shine {
-    0% {
-      top: 0;
-      transform: translateY(-100%) scaleY(10);
-      opacity: 0;
-    }
-    2% {
-      opacity: 0.5;
-    }
-    40% {
-      top: 100%;
-      transform: translateY(0) scaleY(200);
-      opacity: 0;
-    }
-    100% {
-      top: 100%;
-      transform: translateY(0) scaleY(1);
-      opacity: 0;
-    }
-  }
-  @keyframes float {
-    0% {
-      transform: translateY(3%);
-    }
-    50% {
-      transform: translateY(-3%);
-    }
-    100% {
-      transform: translateY(3%);
-    }
-  }
-  @keyframes infinite-scroll {
-    from {
-      transform: translateX(0);
-    }
-    to {
-      transform: translateX(-100%);
-    }
-  }
+  --font-sans: system-ui, -apple-system, "SF Pro Text", "Segoe UI", Roboto,
+    "Helvetica Neue", Arial, sans-serif;
+  --font-display: ui-rounded, "SF Pro Rounded", "Arial Rounded MT Bold",
+    "Hiragino Maru Gothic ProN", "Nunito", system-ui, sans-serif;
+  --font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas,
+    monospace;
 }
 
-/*
-  The default border color has changed to `currentColor` in Tailwind CSS v4,
-  so we've added these compatibility styles to make sure everything still
-  looks the same as it did with Tailwind CSS v3.
-
-  If we ever want to remove these styles, we need to add an explicit border
-  color utility to any element that depends on these defaults.
-*/
 @layer base {
-  *,
-  ::after,
-  ::before,
-  ::backdrop,
-  ::file-selector-button {
-    border-color: var(--color-gray-200, currentColor);
+  html {
+    background: var(--color-canvas);
+    color-scheme: dark;
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    color: #fff;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  :target {
+    scroll-margin-top: 6rem;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+
+  ::selection {
+    background: rgb(232 24 69 / 0.55);
+    color: #fff;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
   }
 }
 
-/* Additional Tailwind directives: https://tailwindcss.com/docs/functions-and-directives/#responsive */
-@utility rtl {
-  direction: rtl;
+@layer components {
+  /* Headings in the app are bold, rounded and italic. */
+  .display {
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-style: italic;
+    letter-spacing: -0.01em;
+    line-height: 1.04;
+    text-wrap: balance;
+  }
+
+  .title {
+    font-family: var(--font-display);
+    font-weight: 700;
+    letter-spacing: -0.005em;
+  }
+
+  /* Numbers in the app are bold italic monospaced. */
+  .numeral {
+    font-family: var(--font-mono);
+    font-weight: 700;
+    font-style: italic;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: -0.02em;
+  }
+
+  .eyebrow {
+    font-size: 0.75rem;
+    line-height: 1rem;
+    font-weight: 600;
+    letter-spacing: 0.125em;
+    text-transform: uppercase;
+  }
+
+  .card {
+    background: var(--color-card);
+    border: 1px solid var(--color-line);
+    border-radius: 1.5rem;
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    min-height: 3rem;
+    padding: 0 1.5rem;
+    border-radius: 999px;
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-style: italic;
+    font-size: 1rem;
+    white-space: nowrap;
+    transition:
+      background-color 150ms ease,
+      border-color 150ms ease,
+      transform 150ms ease;
+  }
+
+  .btn:active {
+    transform: scale(0.98);
+  }
+
+  .btn-primary {
+    background: var(--color-brand);
+    color: #fff;
+    box-shadow: 0 10px 30px -12px rgb(232 24 69 / 0.8);
+  }
+
+  .btn-primary:hover {
+    background: #f2305a;
+  }
+
+  .btn-secondary {
+    background: var(--color-raised);
+    border: 1px solid var(--color-line);
+    color: #fff;
+  }
+
+  .btn-secondary:hover {
+    background: var(--color-chip);
+  }
+}
+
+/* Long-form text on the support and policy pages. Kept outside the layers
+   so these values win over the typography plugin defaults. */
+.prose-site {
+  --tw-prose-body: #d2d2dd;
+  --tw-prose-headings: #fff;
+  --tw-prose-lead: #d2d2dd;
+  --tw-prose-links: var(--color-accent);
+  --tw-prose-bold: #fff;
+  --tw-prose-counters: var(--color-muted);
+  --tw-prose-bullets: #5b5b6e;
+  --tw-prose-hr: var(--color-line);
+  --tw-prose-quotes: #fff;
+  --tw-prose-quote-borders: var(--color-brand);
+  --tw-prose-captions: var(--color-muted);
+  --tw-prose-code: #fff;
+  --tw-prose-th-borders: rgb(255 255 255 / 0.16);
+  --tw-prose-td-borders: var(--color-line);
+  max-width: none;
+}
+
+.prose-site :where(h2, h3, h4) {
+  font-family: var(--font-display);
+  letter-spacing: -0.005em;
+}
+
+.prose-site :where(h2) {
+  font-weight: 800;
+}
+
+.prose-site :where(a) {
+  font-weight: 600;
+  text-underline-offset: 3px;
+  text-decoration-thickness: 1px;
+  overflow-wrap: anywhere;
+}
+
+.prose-site :where(a):hover {
+  color: #fff;
+}
+
+.prose-site > :first-child,
+.prose-site > section:first-child > :first-child {
+  margin-top: 0;
 }

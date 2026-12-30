@@ -1,39 +1,47 @@
-This is a [Next.js](https://nextjs.org/) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
+# c0re site
 
-## Getting Started
+The website at https://www.c0re.com. The home page presents the c0re strength
+iPhone app. The site also hosts support and policy pages for other c0re apps,
+and the link pages that open songs and playlists in Osca.
 
-First, run the development server:
+## Pages
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
+| Path | What it is |
+| --- | --- |
+| `/` | c0re strength home page |
+| `/strength/support` | c0re strength support |
+| `/strength/privacy` | c0re strength privacy policy |
+| `/support` | Support for all apps (`#strength`, `#osca`, `#c0re-focus`) |
+| `/privacy-policy` | Privacy policies (`#strength`, `#osca`, `#c0re-focus`) |
+| `/terms-of-service` | C0RE Focus terms |
+| `/osca/song`, `/osca/playlist` | Osca link pages, served from `public/osca` |
+| `/.well-known/apple-app-site-association` | Osca universal links |
+
+Other apps link to these paths and anchors, so keep them when editing.
+Old paths from the previous site (`/about`, `/changelog`, `/signin`, `/signup`,
+`/reset-password`) redirect to the home page.
+
+## Develop
+
+Use pnpm 9 and a current Node.js release.
+
+```sh
+pnpm install
+pnpm dev        # http://localhost:3000
+pnpm typecheck
+pnpm build
+pnpm start      # serve the production build
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Design
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Colors, type and the icon follow the c0re strength app. The tokens are in
+`app/css/style.css`. The icon is drawn in `components/app-icon.tsx` and
+`app/icon.svg`. To redraw the PNG and ICO files after changing it, run
+`python3 scripts/make-icons.py` (needs Pillow).
 
-[API routes](https://nextjs.org/docs/api-routes/introduction) can be accessed on [http://localhost:3000/api/hello](http://localhost:3000/api/hello). This endpoint can be edited in `pages/api/hello.ts`.
+The cards in the home page hero are a drawing, not a screenshot.
 
-The `pages/api` directory is mapped to `/api/*`. Files in this directory are treated as [API routes](https://nextjs.org/docs/api-routes/introduction) instead of React pages.
+## Deploy
 
-This project uses [`next/font`](https://nextjs.org/docs/basic-features/font-optimization) to automatically optimize and load Inter, a custom Google Font.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js/) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/deployment) for more details.
-# c0re-landing-next
+Vercel builds and publishes the `main` branch.

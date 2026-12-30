@@ -1,17 +1,36 @@
 import "./css/style.css";
 
-import { Inter } from "next/font/google";
+import type { Metadata, Viewport } from "next";
 
-const inter = Inter({
-  subsets: ["latin"],
-  variable: "--font-inter",
-  display: "swap",
-});
+const description =
+  "c0re strength is a strength training app for iPhone. It plans each workout around your goal, schedule, equipment and recovery, and keeps your training log on your device.";
 
-export const metadata = {
-  title: "c0re — Focus without friction",
-  description:
-    "Schedule distraction‑free sessions to temporarily block selected apps and websites. Launch approved tools via deep links, and stay motivated with optional in‑app rewards (unlockable pets) based on time spent in focus mode.",
+export const metadata: Metadata = {
+  metadataBase: new URL("https://www.c0re.com"),
+  title: {
+    default: "c0re strength: strength training for iPhone",
+    template: "%s | c0re strength",
+  },
+  description,
+  applicationName: "c0re strength",
+  alternates: { canonical: "/" },
+  openGraph: {
+    type: "website",
+    siteName: "c0re strength",
+    title: "c0re strength: strength training for iPhone",
+    description,
+    url: "/",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "c0re strength: strength training for iPhone",
+    description,
+  },
+};
+
+export const viewport: Viewport = {
+  themeColor: "#191923",
+  colorScheme: "dark",
 };
 
 export default function RootLayout({
@@ -20,13 +39,9 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" className="scroll-smooth">
-      <body
-        className={`${inter.variable} font-inter antialiased bg-slate-900 text-slate-100 tracking-tight`}
-      >
-        <div className="flex flex-col min-h-screen overflow-hidden supports-[overflow:clip]:overflow-clip">
-          {children}
-        </div>
+    <html lang="en">
+      <body className="bg-canvas text-white">
+        <div className="flex min-h-screen flex-col">{children}</div>
       </body>
     </html>
   );
