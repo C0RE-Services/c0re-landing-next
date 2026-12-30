@@ -51,14 +51,14 @@ export default function StrengthSupportPage() {
       </p>
       <p>
         Beta builds expire. Install the newest build from TestFlight to keep
-        using the app. Updating keeps your workout log.
+        using the app. Export your log before changing builds or devices.
       </p>
 
       <h2 id="data">Your workout data</h2>
       <p>
-        Your workouts, plan and settings are stored on your iPhone. There is
-        no account and no cloud workout sync, so we can't see or restore your
-        log.
+        Your workouts, plan and settings stay on your iPhone. We cannot
+        recover your log from a server. If your build offers Sign in with
+        Apple, you can skip it. Signing in does not back up your workouts.
       </p>
       <ul>
         <li>
@@ -67,7 +67,7 @@ export default function StrengthSupportPage() {
           copy.
         </li>
         <li>
-          <strong>Moving to a new iPhone.</strong> Your log moves with an
+          <strong>Moving to a new iPhone.</strong> Your log may move with an
           iPhone backup or a direct transfer. You can also export your workout
           data and keep the file.
         </li>

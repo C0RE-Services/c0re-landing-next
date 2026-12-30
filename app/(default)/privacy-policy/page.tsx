@@ -34,8 +34,8 @@ export default function PrivacyPolicyPage() {
       >
         <h2>c0re strength Privacy Policy</h2>
         <p>
-          c0re strength stores your workouts on your iPhone. It has no account
-          and no cloud workout sync. Apple Health, motion and camera access
+          c0re strength stores your workouts on your iPhone. No account is
+          required and there is no cloud workout sync. Apple Health, motion and camera access
           are optional.
         </p>
         <p>

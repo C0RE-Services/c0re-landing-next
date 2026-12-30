@@ -90,8 +90,8 @@ const privacy: Feature[] = [
   },
   {
     icon: "lock",
-    title: "No account",
-    body: "You don't sign in, and the app has no ads, analytics or tracking.",
+    title: "No account required",
+    body: "Train as a guest. The app has no advertising or tracking.",
   },
   {
     icon: "toggle",

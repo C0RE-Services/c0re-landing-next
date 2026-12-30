@@ -6,7 +6,7 @@ import LegalPage from "@/components/legal-page";
 export const metadata: Metadata = {
   title: "Privacy Policy",
   description:
-    "How c0re strength handles your data. Workouts are stored on your iPhone, there is no account and no cloud workout sync, and Apple Health, motion and camera access are optional.",
+    "How c0re strength handles your data. Workouts are stored on your iPhone, no account is required, there is no cloud workout sync, and Apple Health, motion and camera access are optional.",
   alternates: { canonical: "/strength/privacy" },
 };
 
@@ -21,10 +21,8 @@ export default function StrengthPrivacyPage() {
       intro="Last updated December 29, 2026."
     >
       <p>
-        This policy covers c0re strength for iPhone. The short version: your
-        training data is stored on your iPhone. The app has no account and no
-        cloud workout sync, and we don't operate a server that receives your
-        workouts.
+        c0re strength saves training data on your iPhone. No account is
+        required. The app does not sync workouts to our servers.
       </p>
 
       <h2 id="on-device">1. What the app stores on your iPhone</h2>
@@ -56,7 +54,6 @@ export default function StrengthPrivacyPage() {
 
       <h2 id="not-collected">2. What we don't collect</h2>
       <ul>
-        <li>The app has no account, sign-in or profile on our servers.</li>
         <li>
           Your workouts, plan, body measurements and Health data are not sent
           to us.
@@ -120,10 +117,18 @@ export default function StrengthPrivacyPage() {
 
       <h2 id="network">4. When the app uses the internet</h2>
       <p>
-        Logging and planning workouts works offline. One feature contacts a
-        service:
+        You can plan and log workouts offline. These optional features use
+        the internet.
       </p>
       <ul>
+        <li>
+          <strong>Sign in with Apple.</strong> On builds that offer sign-in,
+          Apple and Supabase process your app-specific identifier and session
+          information to create and authenticate your c0re strength account.
+          Supabase may record connection details such as your IP address for
+          security. The app stores session credentials in the iPhone Keychain.
+          Your training log stays on your device.
+        </li>
         <li>
           <strong>Gym search during setup.</strong> If you search for your
           gym, the text you type is sent to Apple Maps to find matching
@@ -159,6 +164,11 @@ export default function StrengthPrivacyPage() {
 
       <h2 id="deleting">8. Deleting your data</h2>
       <ul>
+        <li>
+          If you signed in, open Settings in the app, choose Manage account,
+          then Delete account. Deleting your account leaves workouts on your
+          iPhone. You can also disconnect the app in your Apple Account settings.
+        </li>
         <li>You can delete individual workouts in the app's log.</li>
         <li>Deleting the app removes its data from your iPhone.</li>
         <li>
