@@ -41,9 +41,9 @@ export default function StrengthSupportPage() {
 
       <h2 id="beta">The TestFlight beta</h2>
       <p>
-        c0re strength is in beta testing through TestFlight. Testing is by
-        invitation. Invitations aren't open yet, and there is no public
-        sign-up.
+        <Link href="/#beta">Request beta access</Link> with your email address.
+        We’ll email you if there’s a spot for you. Submitting a request
+        doesn’t guarantee an invitation.
       </p>
       <p>
         The app needs an iPhone with iOS 18 or later. Live heart rate needs

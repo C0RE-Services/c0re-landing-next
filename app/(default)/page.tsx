@@ -1,6 +1,7 @@
 import Link from "next/link";
 
 import AppIcon from "@/components/app-icon";
+import BetaRequest from "@/components/beta-request";
 import HeroArt from "@/components/hero-art";
 import Icon, { type IconName } from "@/components/icons";
 
@@ -141,7 +142,7 @@ export default function Home() {
         />
         <div className="relative mx-auto grid max-w-6xl items-center gap-14 px-5 pb-20 pt-14 sm:px-8 md:pt-20 lg:grid-cols-[1.1fr_0.9fr] lg:gap-16 lg:pb-28 lg:pt-24">
           <div>
-            <p className="eyebrow text-accent">For iPhone · In TestFlight beta</p>
+            <p className="eyebrow text-accent">For iPhone · TestFlight beta</p>
             <h1 className="display mt-4 text-[2.75rem] sm:text-6xl lg:text-7xl">
               Stronger starts with a plan.
             </h1>
@@ -152,20 +153,16 @@ export default function Home() {
             </p>
 
             <div className="mt-8 flex flex-wrap gap-3">
-              <a href="#features" className="btn btn-primary">
-                See what it does
+              <a href="#beta" className="btn btn-primary">
+                Request beta access
               </a>
-              <a href="#beta" className="btn btn-secondary">
-                About the beta
+              <a href="#features" className="btn btn-secondary">
+                Features
               </a>
             </div>
 
-            <p className="mt-6 flex max-w-xl items-start gap-2.5 text-sm leading-6 text-muted">
-              <span
-                className="mt-2 h-2 w-2 shrink-0 rounded-full bg-warning"
-                aria-hidden="true"
-              />
-              Beta testing is by invitation, and invitations aren't open yet.
+            <p className="mt-5 text-sm leading-6 text-white/70">
+              By invitation through TestFlight · Requires iOS 18 or later
             </p>
           </div>
 
@@ -365,33 +362,27 @@ export default function Home() {
               className="pointer-events-none absolute -right-24 -top-24 h-80 w-80 rounded-full bg-brand/30 blur-[100px]"
               aria-hidden="true"
             />
-            <div className="relative grid items-center gap-10 lg:grid-cols-[auto_1fr]">
+            <div className="relative grid items-start gap-6 lg:grid-cols-[auto_1fr] lg:gap-10">
               <AppIcon
                 size={120}
-                className="h-24 w-24 drop-shadow-[0_20px_36px_rgba(232,24,69,0.4)] sm:h-[7.5rem] sm:w-[7.5rem]"
+                className="h-16 w-16 drop-shadow-[0_20px_36px_rgba(232,24,69,0.4)] sm:h-[7.5rem] sm:w-[7.5rem]"
               />
               <div className="max-w-2xl">
                 <p className="eyebrow text-accent">TestFlight beta</p>
                 <h2 className="display mt-3 text-3xl sm:text-4xl">
-                  In testing on iPhone
+                  Try c0re strength early
                 </h2>
                 <p className="mt-4 text-lg leading-8 text-white/80">
-                  c0re strength is being tested through TestFlight on iPhones
-                  with iOS 18 or later. Testing is by invitation. Invitations
-                  aren't open yet, and there is no public sign-up.
+                  Request an invitation to test c0re strength on your iPhone.
+                  You’ll need TestFlight and iOS 18 or later. Spots are limited.
                 </p>
-                <p className="mt-4 leading-7 text-muted">
-                  Already testing? Send feedback from TestFlight, or get help
-                  on the support page.
-                </p>
-                <div className="mt-7 flex flex-wrap gap-3">
-                  <Link href="/strength/support" className="btn btn-primary">
+                <BetaRequest />
+                <p className="mt-5 text-sm text-white/70">
+                  Already testing?{" "}
+                  <Link href="/strength/support" className="font-semibold text-accent hover:underline">
                     Get support
                   </Link>
-                  <Link href="/strength/privacy" className="btn btn-secondary">
-                    Privacy policy
-                  </Link>
-                </div>
+                </p>
               </div>
             </div>
           </div>

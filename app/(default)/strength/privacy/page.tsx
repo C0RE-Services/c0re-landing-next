@@ -139,6 +139,12 @@ export default function StrengthPrivacyPage() {
 
       <h2 id="testflight">5. TestFlight beta</h2>
       <p>
+        If you request beta access on our website, we store your email address
+        and the request date with Supabase to manage requests and send beta
+        invitations. We don’t use this list for marketing. To remove your
+        request, email <a href={mail}>support@c0re.com</a>.
+      </p>
+      <p>
         c0re strength is distributed for testing through Apple's TestFlight.
         Apple collects crash reports and usage information from beta apps and
         makes them available to us. If you send beta feedback, we receive what
