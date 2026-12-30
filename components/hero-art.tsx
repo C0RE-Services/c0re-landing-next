@@ -1,4 +1,4 @@
-import AppIcon from "./app-icon";
+import Wordmark from "./wordmark";
 import Icon from "./icons";
 
 const sets = [
@@ -27,10 +27,7 @@ export default function HeroArt() {
 
       <div className="relative" aria-hidden="true">
         <div className="flex justify-center lg:justify-start lg:pl-6">
-          <AppIcon
-            size={132}
-            className="h-28 w-28 drop-shadow-[0_24px_40px_rgba(232,24,69,0.45)] sm:h-[8.25rem] sm:w-[8.25rem]"
-          />
+          <Wordmark width={320} className="h-auto w-[74%] max-w-[320px] drop-shadow-lg" />
         </div>
 
         <div className="card relative mt-8 p-5 shadow-2xl shadow-black/40 sm:p-6">

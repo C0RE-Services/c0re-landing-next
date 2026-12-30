@@ -1,5 +1,5 @@
 import Link from "next/link";
-import AppIcon from "./app-icon";
+import Wordmark from "./wordmark";
 
 const groups = [
   {
@@ -39,8 +39,8 @@ export default function SiteFooter() {
               className="inline-flex items-center gap-2.5"
               aria-label="c0re strength home"
             >
-              <AppIcon size={34} />
-              <span className="display text-[1.2rem]">c0re strength</span>
+              <Wordmark width={104} className="h-auto w-[86px] sm:w-[104px]" />
+              <span className="pt-1 text-[11px] font-bold uppercase tracking-[0.16em] text-white/85 max-[380px]:hidden">strength</span>
             </Link>
             <p className="mt-4 max-w-xs text-sm leading-6 text-muted">
               Strength training for iPhone that plans each workout around your

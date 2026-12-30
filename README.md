@@ -36,9 +36,9 @@ pnpm start      # serve the production build
 ## Design
 
 Colors, type and the icon follow the c0re strength app. The tokens are in
-`app/css/style.css`. The icon is drawn in `components/app-icon.tsx` and
-`app/icon.svg`. To redraw the PNG and ICO files after changing it, run
-`python3 scripts/make-icons.py` (needs Pillow).
+`app/css/style.css`. The Radius wordmark lives in `components/wordmark.tsx`.
+Run `sh scripts/make-icons.sh` with ImageMagick installed to generate the PNG
+and ICO files from the split zero in `app/icon.svg`.
 
 The cards in the home page hero are a drawing, not a screenshot.
 

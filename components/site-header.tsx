@@ -1,5 +1,5 @@
 import Link from "next/link";
-import AppIcon from "./app-icon";
+import Wordmark from "./wordmark";
 
 const links = [
   { href: "/#features", label: "Features", hideOnSmall: true },
@@ -16,8 +16,8 @@ export default function SiteHeader() {
           className="flex min-w-0 items-center gap-2.5"
           aria-label="c0re strength home"
         >
-          <AppIcon size={34} className="shrink-0 drop-shadow-lg" />
-          <span className="display whitespace-nowrap pr-1 text-[1.2rem]">c0re strength</span>
+          <Wordmark width={104} className="h-auto w-[86px] sm:w-[104px]" />
+          <span className="pt-1 text-[11px] font-bold uppercase tracking-[0.16em] text-white/85 max-[380px]:hidden">strength</span>
         </Link>
 
         <nav aria-label="Main">
