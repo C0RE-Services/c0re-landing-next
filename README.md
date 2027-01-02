@@ -9,6 +9,7 @@ and the link pages that open songs and playlists in Osca.
 | Path | What it is |
 | --- | --- |
 | `/` | c0re strength home page |
+| `/beta` | Temporary redirect to the public c0re strength TestFlight invite. Update `app/beta/route.ts` if the link changes. |
 | `/strength/support` | c0re strength support |
 | `/strength/privacy` | c0re strength privacy policy |
 | `/support` | Support for all apps (`#strength`, `#osca`, `#c0re-focus`) |
