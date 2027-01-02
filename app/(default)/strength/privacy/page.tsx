@@ -6,7 +6,7 @@ import LegalPage from "@/components/legal-page";
 export const metadata: Metadata = {
   title: "Privacy Policy",
   description:
-    "How c0re strength handles your data. Workouts are stored on your iPhone, no account is required, there is no cloud workout sync, and Apple Health, motion and camera access are optional.",
+    "How c0re strength handles your data. Workouts are stored on your iPhone, no account is required, there is no cloud workout sync, and analytics, Apple Health, motion and camera access are optional.",
   alternates: { canonical: "/strength/privacy" },
 };
 
@@ -18,7 +18,7 @@ export default function StrengthPrivacyPage() {
     <LegalPage
       eyebrow="c0re strength"
       title="Privacy Policy"
-      intro="Last updated December 29, 2026."
+      intro="Last updated January 1, 2027."
     >
       <p>
         c0re strength saves training data on your iPhone. No account is
@@ -58,8 +58,7 @@ export default function StrengthPrivacyPage() {
           Your workouts, plan, body measurements and Health data are not sent
           to us.
         </li>
-        <li>The app has no advertising, analytics or tracking code.</li>
-        <li>We don't sell or share personal data.</li>
+        <li>We don't sell personal data or track you across other companies' apps or websites for advertising.</li>
         <li>The app doesn't ask for your location.</li>
       </ul>
 
@@ -136,6 +135,33 @@ export default function StrengthPrivacyPage() {
           receive it. You can skip this step.
         </li>
       </ul>
+
+      <h3 id="analytics">Optional analytics and session replay</h3>
+      <p>
+        In builds with analytics, you can choose to share usage and performance
+        data with us through PostHog in the United States. We use this data to
+        see where people get stuck and to fix slow screens and crashes.
+        You can use the app without sharing it.
+      </p>
+      <p>
+        When enabled, the app sends screen visits, taps, time spent on setup
+        steps, feature use and outcomes such as whether a workout was started
+        or completed. Reports can include approximate counts of exercises and
+        sets, app and device details, and Apple MetricKit summaries of resource
+        use, hangs and crashes. Random installation and session identifiers let
+        us connect events across visits. We do not attach your Apple account,
+        exercise notes, individual lift values or Apple Health readings.
+      </p>
+      <p>
+        Session replay is a separate choice. It records screen layouts and
+        touches with text and images masked. We do not record microphone audio
+        or camera video. A red indicator appears when replay is enabled.
+      </p>
+      <p>
+        You can turn either option off under Analytics &amp; Privacy in the
+        app's Settings. Turning analytics off stops future collection and
+        also turns off replay. It does not erase reports already sent.
+      </p>
 
       <h2 id="testflight">5. TestFlight beta</h2>
       <p>
